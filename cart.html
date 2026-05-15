@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary py-2">
+
+  <div class="container-fluid">
+
+    <a class="navbar-brand fs-2 fw-bold ms-3" href="index.html">
+      FLIPKART
+    </a>
+
+    <form class="d-flex w-50">
+      <input class="form-control rounded-0" type="search" placeholder="Search for Products">
+      <button class="btn btn-warning rounded-0">🔍</button>
+    </form>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+
+      <ul class="navbar-nav ms-auto me-3">
+
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="product.html">Products</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+
+        <li class="nav-item">
+          <a class="nav-link active" href="cart.html">
+            Cart <span class="badge bg-danger">2</span>
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+<!-- Cart Section -->
+<div class="container my-5">
+
+  <h1 class="mb-4">Shopping Cart</h1>
+
+  <table class="table table-bordered text-center">
+
+    <thead class="table-dark">
+      <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Total</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody id="cartBody">
+
+      <!-- Product 1 -->
+      <tr>
+
+        <td>Shoetopia Stylish Embellished Silver Flat Sandals</td>
+
+        <td>$120</td>
+
+        <td>
+          <div class="d-flex justify-content-center gap-2">
+
+            <button class="btn btn-dark btn-sm" onclick="decreaseQuantity(this,120)">-</button>
+
+            <input type="number" value="1" min="1"
+              class="form-control text-center quantity"
+              style="width:70px;"
+              onchange="validateQuantity(this)">
+
+            <button class="btn btn-dark btn-sm" onclick="increaseQuantity(this,120)">+</button>
+
+          </div>
+        </td>
+
+        <td class="total">$120</td>
+
+        <td>
+          <button class="btn btn-danger btn-sm" onclick="removeItem(this)">
+            Remove
+          </button>
+        </td>
+
+      </tr>
+
+      <!-- Product 2 -->
+      <tr>
+
+        <td>Women A-line Blue Midi Dress</td>
+
+        <td>$30</td>
+
+        <td>
+          <div class="d-flex justify-content-center gap-2">
+
+            <button class="btn btn-dark btn-sm" onclick="decreaseQuantity(this,30)">-</button>
+
+            <input type="number" value="1" min="1"
+              class="form-control text-center quantity"
+              style="width:70px;"
+              onchange="validateQuantity(this)">
+
+            <button class="btn btn-dark btn-sm" onclick="increaseQuantity(this,30)">+</button>
+
+          </div>
+        </td>
+
+        <td class="total">$30</td>
+
+        <td>
+          <button class="btn btn-danger btn-sm" onclick="removeItem(this)">
+            Remove
+          </button>
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+  <!-- Empty Cart Message -->
+  <p id="emptyCart" class="text-center text-danger fw-bold d-none">
+    Your cart is empty 🛒
+  </p>
+
+  <!-- Grand Total -->
+  <h3 class="text-end">
+    Grand Total: <span id="grandTotal">$150</span>
+  </h3>
+
+  <!-- Checkout -->
+  <div class="text-end mt-3">
+    <a href="checkout.html" class="btn btn-success">
+      Proceed to Checkout
+    </a>
+  </div>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JavaScript -->
+<script>
+
+function increaseQuantity(button, price){
+  let input = button.parentElement.querySelector(".quantity");
+  input.value = parseInt(input.value) + 1;
+  updateTotal(button, price);
+}
+
+function decreaseQuantity(button, price){
+  let input = button.parentElement.querySelector(".quantity");
+  if(input.value > 1){
+    input.value = parseInt(input.value) - 1;
+  }
+  updateTotal(button, price);
+}
+
+function validateQuantity(input){
+  if(input.value < 1 || isNaN(input.value)){
+    input.value = 1;
+  }
+  updateGrandTotal();
+}
+
+function updateTotal(button, price){
+
+  let row = button.closest("tr");
+  let input = row.querySelector(".quantity");
+  let totalCell = row.querySelector(".total");
+
+  let total = input.value * price;
+  totalCell.innerHTML = "$" + total;
+
+  updateGrandTotal();
+}
+
+function removeItem(button){
+  let row = button.closest("tr");
+  row.remove();
+  updateGrandTotal();
+}
+
+function updateGrandTotal(){
+
+  let totals = document.querySelectorAll(".total");
+  let grandTotal = 0;
+
+  totals.forEach(item => {
+    grandTotal += parseInt(item.innerHTML.replace("$",""));
+  });
+
+  document.getElementById("grandTotal").innerHTML = "$" + grandTotal;
+
+  // Empty cart check
+  if(totals.length === 0){
+    document.getElementById("emptyCart").classList.remove("d-none");
+  }
+}
+
+</script>
+
+</body>
+</html>
